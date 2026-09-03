@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elite Haven Properties — Rental Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+        <span>Elite Haven Properties.</span>
+      </a>
+      <a class="muted-link" href="#">Manager login</a>
+    </div>
+  </header>
+
+  <main class="container main">
+    <div class="intro">
+      <p class="eyebrow">Rental Application</p>
+      <h1>Apply for your next home</h1>
+      <p class="lede">Complete all four sections below. A one-time $80 property inspection / application fee applies. Approval is subject to the property's actual rental criteria.</p>
+    </div>
+
+    <hr>
+    <hr>
+    <hr>
+
+    <!-- Progress -->
+    <div class="progress" id="progress"></div>
+
+    <form id="applyForm" novalidate>
+      <!-- STEP 0: Personal -->
+      <section class="card step" data-step="0">
+        <h2>Applicant Information</h2>
+        <p class="card-desc">Tell us who you are. All fields marked with * are required.</p>
+        <div class="grid">
+          <div class="field span-2">
+            <label>Full legal name <span class="req">*</span></label>
+            <input data-key="full_name" type="text" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Date of birth <span class="req">*</span></label>
+            <input data-key="date_of_birth" type="date" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Phone number <span class="req">*</span></label>
+            <input data-key="phone" type="text" placeholder="(555) 123-4567" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Relationship status</label>
+            <select data-key="relationship_status">
+              <option value="">Select an option</option>
+              <option value="Single">Single</option>
+              <option value="In a relationship">In a relationship</option>
+              <option value="Married">Married</option>
+              <option value="Separated">Separated</option>
+              <option value="Divorced">Divorced</option>
+              <option value="Widowed">Widowed</option>
+            </select>
+            <p class="err"></p>
+          </div>
+          
+
+          <div class="field">
+            <label>Email address <span class="req">*</span></label>
+            <input data-key="email" type="email" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>How long at current address? <span class="req">*</span></label>
+            <input data-key="time_at_address" type="text" placeholder="e.g. 2 years 3 months" />
+            <p class="err"></p>
+          </div>
+          <div class="field span-2">
+            <label>Current residential address <span class="req">*</span></label>
+            <input data-key="address" type="text" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>City <span class="req">*</span></label>
+            <input data-key="city" type="text" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>State <span class="req">*</span></label>
+            <input data-key="state" type="text" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>ZIP / Postal code <span class="req">*</span></label>
+            <input data-key="zip" type="text" />
+            <p class="err"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 1: Rental -->
+      <section class="card step" data-step="1" hidden>
+        <h2>Rental Information</h2>
+        <p class="card-desc">Details about the home you're applying for.</p>
+        <div class="grid">
+          <div class="field span-2">
+            <label>Property / address applying for <span class="req">*</span></label>
+            <input data-key="property_address" type="text" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Desired move-in date <span class="req">*</span></label>
+            <input data-key="move_in_date" type="date" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Desired lease duration <span class="req">*</span></label>
+            <input data-key="lease_duration" type="text" placeholder="e.g. 12 months" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Total occupants <span class="req">*</span></label>
+            <input data-key="occupants" type="number" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Adults <span class="req">*</span></label>
+            <input data-key="adults" type="number" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Children</label>
+            <input data-key="children" type="number" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Current monthly rent ($)</label>
+            <input data-key="current_rent" type="number" />
+            <p class="err"></p>
+          </div>
+          <div class="field switch-field">
+            <label>Any pets?</label>
+            <label class="switch"><input type="checkbox" data-key="has_pets" /><span class="slider"></span></label>
+          </div>
+          <div class="field span-2 pets-extra" hidden>
+            <label>Type and number of pets <span class="req">*</span></label>
+            <input data-key="pets_details" type="text" placeholder="e.g. 1 cat, 1 small dog (15 lbs)" />
+            <p class="err"></p>
+          </div>
+          <div class="field span-2">
+            <label>Reason for moving <span class="req">*</span></label>
+            <textarea data-key="reason_for_moving" rows="3"></textarea>
+            <p class="err"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Employment -->
+      <section class="card step" data-step="2" hidden>
+        <h2>Employment & Income</h2>
+        <p class="card-desc">We verify income to confirm affordability. No bank or account credentials are ever collected.</p>
+        <div class="grid">
+          <div class="field"><label>Employer / company name <span class="req">*</span></label><input data-key="employer_name" type="text" /><p class="err"></p></div>
+          <div class="field"><label>Job title <span class="req">*</span></label><input data-key="job_title" type="text" /><p class="err"></p></div>
+          <div class="field"><label>Length of employment <span class="req">*</span></label><input data-key="employment_length" type="text" placeholder="e.g. 3 years" /><p class="err"></p></div>
+          <div class="field"><label>Gross monthly income ($) <span class="req">*</span></label><input data-key="monthly_income" type="number" /><p class="err"></p></div>
+          <div class="field"><label>Employer phone number <span class="req">*</span></label><input data-key="employer_phone" type="text" /><p class="err"></p></div>
+          <div class="field"><label>Supervisor name</label><input data-key="supervisor_name" type="text" /><p class="err"></p></div>
+          <div class="field span-2"><label>Additional source of income (optional)</label><input data-key="additional_income" type="text" /><p class="err"></p></div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Payment -->
+      <section class="card step" data-step="3" hidden>
+        <h2>Payment</h2>
+        <p class="card-desc">A one-time property inspection / application processing fee applies.</p>
+        <div class="fee-banner">
+          <p class="fee-eyebrow">Property Inspection / Application Fee</p>
+          <p class="fee-amount">$80.00</p>
+          <p class="fee-sub">One-time, non-refundable processing fee.</p>
+        </div>
+        <div class="field mt-7">
+          <label>Select a payment method <span class="req">*</span></label>
+          <div class="payment-grid" id="paymentMethods"></div>
+          <p class="err" id="paymentErr"></p>
+        </div>
+        <div class="demo-notice">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <p class="demo-title">no live payment processing</p>
+            <p>No payment provider is connected, so no funds are collected and no payment is confirmed by submitting this form. Your selection is recorded as your <em>intended</em> method. Never enter passwords, PINs, or banking credentials — we do not collect them.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Review -->
+      <section class="card step" data-step="4" hidden>
+        <h2>Review & Submit</h2>
+        <p class="card-desc">Please confirm your details before submitting.</p>
+        <div class="review-box" id="reviewBox"></div>
+        <p class="review-foot">Approval is subject to the property's actual rental criteria. No payment has been received or confirmed at submission.</p>
+      </section>
+
+      <section class="card step" data-step="4" hidden>
+        <h2>Applicant Agreement</h2>
+        <div id="agreements"></div>
+        <p class="err" id="agreeErr"></p>
+
+        <div class="grid">
+          <div class="field">
+            <label>Electronic signature (type your full legal name) <span class="req">*</span></label>
+            <input data-key="signature_name" type="text" />
+            <p class="err"></p>
+          </div>
+          <div class="field">
+            <label>Date <span class="req">*</span></label>
+            <input data-key="signature_date" type="date" />
+            <p class="err"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-row">
+        <button type="button" class="btn outline" id="backBtn" disabled>← Back</button>
+        <button type="button" class="btn primary" id="nextBtn">Continue →</button>
+        <button type="button" class="btn accent" id="submitBtn" hidden>Submit Rental Application</button>
+      </div>
+
+      <p class="submit-status" id="submitStatus" hidden></p>
+
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p><strong>Privacy notice.</strong> The information you provide is used solely to evaluate this rental application. We never collect or store payment passwords, PINs, banking credentials, or login details for PayPal, Cash App, Zelle, or Venmo. Do not enter such information anywhere in this form.</p>
+      </div>
+    </form>
+  </main>
+
+  <!-- Confirmation modal -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-card">
+      <div class="check-circle">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Application submitted</h2>
+      <p class="muted">Thank you. Your rental application has been sent to the property manager. Keep your reference number for follow-up.</p>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <p class="muted" id="confirmDemo"></p>
+      <button type="button" class="btn primary" id="confirmClose" style="margin-top:24px">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
